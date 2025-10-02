@@ -1,0 +1,42 @@
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+    int n;
+    scanf("%d", &n);
+        
+    int arr[n];
+    int total = 0, max_val = 0;
+    
+    for (int i=0; i < n; i++){
+        scanf("%d", &arr[i]);
+        total += arr[i];
+        if(arr[i] > max_val){
+            max_val = arr[i];
+        }
+    }
+    
+    int count = 0;
+    int days[n];
+    for (int i = 0; i < n; i++){
+        if(arr[i] == max_val){
+            days[count] = i + 1;
+            count++;
+        }
+    }
+    
+    double percentage = ((double)max_val * count / total) * 100.0;
+    
+    printf("Max : %d\n", max_val);
+    printf("Count : %d\n", count);
+    printf("days : ");
+    for (int i = 0; i < count; i++){
+        if (i > 0) printf(" ");
+        printf("%d", days[i]);
+    }
+    printf("\nPercentage : %.3f%%\n", percentage);
+    
+    return 0;
+}
